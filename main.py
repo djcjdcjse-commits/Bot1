@@ -35,7 +35,7 @@ async def click_button(bot, text_part):
 
 async def main():
     await client.start()
-    print("✅ البوت اشتغل بنجاح بالتحديث الجديد!")
+    print("✅ البوت اشتغل بنجاح بالترتيب الجديد!")
     
     numbers_pool = list(range(290, 301))
     random.shuffle(numbers_pool)
@@ -52,23 +52,19 @@ async def main():
             await click_button(BOT_USERNAME, "رجوع للبطولة")
             await asyncio.sleep(3)
 
-            # 2. الضغط على "Gossip Harbor"
+            # 2. الضغط على "عدد محدد مرة واحدة"
+            await click_button(BOT_USERNAME, "عدد محدد مرة واحدة")
+            await asyncio.sleep(3)
+
+            # 3. الضغط على "Gossip Harbor"
             await click_button(BOT_USERNAME, "Gossip Harbor")
             await asyncio.sleep(3)
 
-            # 3. الضغط على "djcjdcjse"
+            # 4. الضغط على "djcjdcjse"
             await click_button(BOT_USERNAME, "djcjdcjse")
             await asyncio.sleep(3)
 
-            # 4. الضغط على "إدخال عدد النقاط"
-            await click_button(BOT_USERNAME, "إدخال عدد النقاط")
-            await asyncio.sleep(3)
-
-            # 5. الضغط على "يدوي"
-            await click_button(BOT_USERNAME, "يدوي")
-            await asyncio.sleep(3)
-
-            # 6. إرسال الرقم المختار
+            # 5. إرسال الرقم المختار
             await client.send_message(BOT_USERNAME, str(chosen_number))
             print(f"🚀 تم إرسال الرقم: {chosen_number}")
 

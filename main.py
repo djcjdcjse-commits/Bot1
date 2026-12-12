@@ -47,7 +47,7 @@ async def main():
     while True:
         try:
             if not numbers_pool:
-                numbers_pool = list(range(350, 361))
+                numbers_pool = list(range(450, 501))
                 random.shuffle(numbers_pool)
             
             chosen_number = numbers_pool.pop()

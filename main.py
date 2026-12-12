@@ -41,13 +41,13 @@ async def main():
     await client.start()
     print("✅ البوت اشتغل بنجاح بالتحديث الجديد!")
     
-    numbers_pool = list(range(350, 401))
+    numbers_pool = list(range(350, 361))
     random.shuffle(numbers_pool)
 
     while True:
         try:
             if not numbers_pool:
-                numbers_pool = list(range(350, 360))
+                numbers_pool = list(range(350, 361))
                 random.shuffle(numbers_pool)
             
             chosen_number = numbers_pool.pop()

@@ -24,18 +24,22 @@ def run_web():
 client = TelegramClient(StringSession(SESSION_STRING), API_ID, API_HASH)
 
 async def click_button(bot, text_part):
-    messages = await client.get_messages(bot, limit=1)
-    if messages and messages[0].buttons:
-        for row in messages[0].buttons:
-            for button in row:
-                if text_part in button.text:
-                    await button.click()
-                    return True
+    # البحث في آخر 5 رسائل لضمان إيجاد الأزرار حتى لو أُرسلت رسائل نصية بعدها
+    messages = await client.get_messages(bot, limit=5)
+    for msg in messages:
+        if msg.buttons:
+            for row in msg.buttons:
+                for button in row:
+                    if text_part in button.text:
+                        await button.click()
+                        print(f"✅ تم الضغط على: {button.text}")
+                        return True
+    print(f"⚠️ لم أجد الزر: {text_part}")
     return False
 
 async def main():
     await client.start()
-    print("✅ البوت اشتغل بنجاح بالترتيب الجديد!")
+    print("✅ البوت اشتغل بنجاح بالتحديث الذكي!")
     
     numbers_pool = list(range(290, 301))
     random.shuffle(numbers_pool)
@@ -50,19 +54,19 @@ async def main():
 
             # 1. الضغط على "رجوع للبطولة"
             await click_button(BOT_USERNAME, "رجوع للبطولة")
-            await asyncio.sleep(3)
+            await asyncio.sleep(4)
 
             # 2. الضغط على "عدد محدد مرة واحدة"
             await click_button(BOT_USERNAME, "عدد محدد مرة واحدة")
-            await asyncio.sleep(3)
+            await asyncio.sleep(4)
 
             # 3. الضغط على "Gossip Harbor"
             await click_button(BOT_USERNAME, "Gossip Harbor")
-            await asyncio.sleep(3)
+            await asyncio.sleep(4)
 
             # 4. الضغط على "djcjdcjse"
             await click_button(BOT_USERNAME, "djcjdcjse")
-            await asyncio.sleep(3)
+            await asyncio.sleep(4)
 
             # 5. إرسال الرقم المختار
             await client.send_message(BOT_USERNAME, str(chosen_number))

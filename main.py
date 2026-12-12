@@ -1,0 +1,75 @@
+import asyncio
+import random
+import threading
+import os
+from flask import Flask
+from telethon import TelegramClient
+from telethon.sessions import StringSession
+
+API_ID = int(os.environ.get("API_ID", 0))
+API_HASH = os.environ.get("API_HASH", "")
+SESSION_STRING = os.environ.get("SESSION_STRING", "")
+BOT_USERNAME = '@PlayQuestsGoogleBot'
+
+app = Flask(__name__)
+
+@app.route('/')
+def home():
+    return "Bot is running 24/7!"
+
+def run_web():
+    port = int(os.environ.get("PORT", 8080))
+    app.run(host='0.0.0.0', port=port)
+
+client = TelegramClient(StringSession(SESSION_STRING), API_ID, API_HASH)
+
+async def click_button(bot, text_part):
+    messages = await client.get_messages(bot, limit=1)
+    if messages and messages[0].buttons:
+        for row in messages[0].buttons:
+            for button in row:
+                if text_part in button.text:
+                    await button.click()
+                    return True
+    return False
+
+async def main():
+    await client.start()
+    print("✅ البوت اشتغل بنجاح على السحابة!")
+    
+    numbers_pool = list(range(290, 301))
+    random.shuffle(numbers_pool)
+
+    while True:
+        try:
+            if not numbers_pool:
+                numbers_pool = list(range(290, 301))
+                random.shuffle(numbers_pool)
+            
+            chosen_number = numbers_pool.pop()
+
+            await click_button(BOT_USERNAME, "رجوع للبطولة")
+            await asyncio.sleep(3)
+
+            await click_button(BOT_USERNAME, "Gossip Harbor")
+            await asyncio.sleep(3)
+
+            await click_button(BOT_USERNAME, "dj***e@gmail.com")
+            await asyncio.sleep(3)
+
+            await click_button(BOT_USERNAME, "إدخال عدد النقاط")
+            await asyncio.sleep(3)
+
+            await client.send_message(BOT_USERNAME, str(chosen_number))
+            print(f"🚀 تم إرسال الرقم: {chosen_number}")
+
+            await asyncio.sleep(185)
+
+        except Exception as e:
+            print(f"⚠️ صار خطأ بسيط: {e}، رح أرجع أحاول بعد دقيقة")
+            await asyncio.sleep(60)
+
+if __name__ == '__main__':
+    threading.Thread(target=run_web, daemon=True).start()
+    with client:
+        client.loop.run_until_complete(main())

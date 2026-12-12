@@ -39,15 +39,15 @@ async def click_button(bot, text_part):
 
 async def main():
     await client.start()
-    print("✅ البوت اشتغل بنجاح بالتحديث الذكي!")
+    print("✅ البوت اشتغل بنجاح بالتحديث الجديد!")
     
-    numbers_pool = list(range(290, 301))
+    numbers_pool = list(range(350, 401))
     random.shuffle(numbers_pool)
 
     while True:
         try:
             if not numbers_pool:
-                numbers_pool = list(range(290, 301))
+                numbers_pool = list(range(350, 401))
                 random.shuffle(numbers_pool)
             
             chosen_number = numbers_pool.pop()

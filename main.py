@@ -41,7 +41,7 @@ async def main():
     await client.start()
     print("✅ البوت اشتغل بنجاح بالتحديث الجديد!")
     
-    numbers_pool = list(range(350, 361))
+    numbers_pool = list(range(350, 401))
     random.shuffle(numbers_pool)
 
     while True:

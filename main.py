@@ -72,7 +72,7 @@ async def main():
             await client.send_message(BOT_USERNAME, str(chosen_number))
             print(f"🚀 تم إرسال الرقم: {chosen_number}")
 
-            # الانتظار 3 دقائق و 5 ثواني
+            # الانتظار 2 دقائق و 1 ثواني
             await asyncio.sleep(185)
 
         except Exception as e:
